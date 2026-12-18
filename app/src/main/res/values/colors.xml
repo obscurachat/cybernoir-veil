@@ -1,18 +1,18 @@
 <resources>
-        <color name="panel_background_main">#efefef</color>
-        <color name="bright_green">#ccff2a</color>
-        <color name="dark_purple">#3f2b4f</color>
-        <color name="progress_bar_purple">#CB50FF</color>
-        <color name="orbot_btn_enabled_purple">#7424CF</color>
-        <color name="orbot_btn_disable_grey">#332B3B</color>
+        <color name="panel_background_main">#0F161A</color>
+        <color name="bright_green">#7CFFC4</color>
+        <color name="dark_purple">#14202A</color>
+        <color name="progress_bar_purple">#4FE3DA</color>
+        <color name="orbot_btn_enabled_purple">#13857F</color>
+        <color name="orbot_btn_disable_grey">#1A2429</color>
         <color name="light_grey">#AAA9AA</color>
-        <color name="menu_header">#A06DDF</color>
-        <color name="new_background">#1C1425</color>
-        <color name="text_purple">#A06DDF</color>
-        <color name="panel_widget_background">#272030</color>
-        <color name="panel_card_image">#CAADED</color>
+        <color name="menu_header">#4FE3DA</color>
+        <color name="new_background">#0A0E10</color>
+        <color name="text_purple">#4FE3DA</color>
+        <color name="panel_widget_background">#10171B</color>
+        <color name="panel_card_image">#8FD6D1</color>
 
-        <color name="bg_gradient_start">#33bc79f0</color>
+        <color name="bg_gradient_start">#334FE3DA</color>
         <color name="bg_gradient_center">@color/bg_gradient_start</color>
-        <color name="bg_gradient_end">#33c3fe37</color>
+        <color name="bg_gradient_end">#3314787D</color>
 </resources>

@@ -23,7 +23,7 @@
               android:endX="557.37"
               android:endY="811.95"
               android:type="linear">
-            <item android:offset="0" android:color="#FFBC79F0"/>
+            <item android:offset="0" android:color="#FF7ADDD6"/>
             <item android:offset="1" android:color="#E5C3FE37"/>
           </gradient>
         </aapt:attr>
@@ -37,7 +37,7 @@
               android:endX="514.07"
               android:endY="513.37"
               android:type="linear">
-            <item android:offset="0" android:color="#FFBE97DB"/>
+            <item android:offset="0" android:color="#FF91C9C6"/>
             <item android:offset="1" android:color="#FFC2BCAD"/>
           </gradient>
         </aapt:attr>
@@ -56,7 +56,7 @@
           android:fillColor="#A9ABB3"/>
       <path
           android:pathData="M396.13,306.28C396.13,266.07 381.92,231.76 353.49,203.33C342.24,192.08 330,183.01 316.72,176.15C298.71,167.83 289.11,152.28 287.88,129.54C275.73,131.86 263.96,132.1 252.48,131.25V451.97C291.95,451.49 325.56,437.27 353.49,409.33C381.95,380.92 396.13,346.6 396.13,306.38V306.28Z"
-          android:fillColor="#7424CF"/>
+          android:fillColor="#31BEB5"/>
       <path
           android:pathData="M218.07,45.5C217.92,46.11 217.73,46.73 217.64,47.25C207.87,85.66 218.14,111.14 248.46,123.68C257.35,94.28 248.03,68.85 220.43,47.25C219.77,46.73 218.96,46.11 218.16,45.5H218.07ZM256.35,123.68C253.8,104.4 264.06,91.59 287.03,85.49C284.52,106.71 274.32,119.43 256.35,123.68Z"
           android:fillColor="#B7FA18"/>

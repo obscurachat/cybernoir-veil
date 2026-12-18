@@ -20,10 +20,10 @@
                     android:endY="76.1198"
                     android:tileMode="clamp">
                     <item
-                        android:color="#CCEE00CE"
+                        android:color="#CC16DBCE"
                         android:offset="0" />
                     <item
-                        android:color="#CC8307FF"
+                        android:color="#CC1DEBDD"
                         android:offset="1" />
                 </gradient>
             </aapt:attr>
@@ -39,10 +39,10 @@
                     android:endY="48.1172"
                     android:tileMode="clamp">
                     <item
-                        android:color="#B600EC"
+                        android:color="#16D9CC"
                         android:offset="0" />
                     <item
-                        android:color="#600EFF"
+                        android:color="#23EBDD"
                         android:offset="1" />
                 </gradient>
             </aapt:attr>
@@ -58,7 +58,7 @@
             android:fillColor="#FF9F05" />
         <path
             android:pathData="M23.4837 33.4957C25.7843 33.4957 27.6493 31.6307 27.6493 29.3301C27.6493 27.0295 25.7843 25.1645 23.4837 25.1645C21.1831 25.1645 19.3181 27.0295 19.3181 29.3301C19.3181 31.6307 21.1831 33.4957 23.4837 33.4957Z"
-            android:fillColor="#FF00C8" />
+            android:fillColor="#17EBDD" />
         <path
             android:pathData="M37.1372 28.7141C37.1372 24.9444 35.8048 21.7271 33.14 19.0623C32.0853 18.0076 30.9376 17.1568 29.6923 16.5142C28.0039 15.7343 27.1043 14.2763 26.9891 12.1448C25.8502 12.362 24.7468 12.3841 23.6699 12.3044V42.372C27.3702 42.3276 30.521 40.9937 33.14 38.3747C35.8077 35.7114 37.1372 32.4942 37.1372 28.723V28.7141Z">
             <aapt:attr
@@ -70,10 +70,10 @@
                     android:endY="42.372"
                     android:tileMode="clamp">
                     <item
-                        android:color="#F400CB"
+                        android:color="#16E0D3"
                         android:offset="0" />
                     <item
-                        android:color="#A800F7"
+                        android:color="#17E3D6"
                         android:offset="1" />
                 </gradient>
             </aapt:attr>
