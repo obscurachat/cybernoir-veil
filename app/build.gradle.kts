@@ -90,7 +90,11 @@ configure<ApplicationExtension> {
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.txt"
             )
-            signingConfig = signingConfigs.getByName("release")
+            // Cyber Noir: only attach the signing config when keystore.properties exists.
+            // CI builds unsigned, then signs with apksigner afterwards.
+            if (rootProject.file("keystore.properties").canRead()) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
         getByName("debug") {
             isDebuggable = true
