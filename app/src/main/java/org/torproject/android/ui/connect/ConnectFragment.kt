@@ -195,7 +195,45 @@ class ConnectFragment : Fragment(),
         binding.tvSubtitle.text = ""
     }
 
+
+    private var heroAnim: android.animation.ObjectAnimator? = null
+
+    // Cyber Noir Veil: swap hero art with a short crossfade and drive a gentle pulse in code
+    private fun setHero(resId: Int, minScale: Float, maxScale: Float, periodMs: Long) {
+        heroAnim?.cancel()
+        val iv = binding.ivStatus
+        iv.animate().cancel()
+        iv.clearAnimation()
+        val next = androidx.core.content.ContextCompat.getDrawable(iv.context, resId)
+        val prev = iv.drawable
+        if (next != null && prev != null && prev.constantState != next.constantState) {
+            val td = android.graphics.drawable.TransitionDrawable(arrayOf(prev, next))
+            td.isCrossFadeEnabled = true
+            iv.setImageDrawable(td)
+            td.startTransition(450)
+        } else {
+            iv.setImageResource(resId)
+        }
+        iv.scaleX = minScale
+        iv.scaleY = minScale
+        heroAnim = android.animation.ObjectAnimator.ofPropertyValuesHolder(
+            iv,
+            android.animation.PropertyValuesHolder.ofFloat(View.SCALE_X, minScale, maxScale),
+            android.animation.PropertyValuesHolder.ofFloat(View.SCALE_Y, minScale, maxScale)
+        ).apply {
+            duration = periodMs
+            repeatCount = android.animation.ValueAnimator.INFINITE
+            repeatMode = android.animation.ValueAnimator.REVERSE
+            interpolator = android.view.animation.AccelerateDecelerateInterpolator()
+            start()
+        }
+    }
+
     private fun stopAnimations() {
+        heroAnim?.cancel()
+        heroAnim = null
+        binding.ivStatus.scaleX = 1f
+        binding.ivStatus.scaleY = 1f
         binding.ivStatus.clearAnimation()
         binding.ivShadow.clearAnimation()
     }
@@ -323,9 +361,9 @@ class ConnectFragment : Fragment(),
 
     private fun doLayoutNoInternet() {
 
+        stopAnimations()
         binding.ivStatus.setImageResource(R.drawable.orbiesleeping)
         binding.ivStatus.setOnClickListener(null)
-        stopAnimations()
 
         binding.tvSubtitle.visibility = View.VISIBLE
 
@@ -342,7 +380,7 @@ class ConnectFragment : Fragment(),
             Prefs.smartConnect = false
             refreshMenuList(context)
         }
-        binding.ivStatus.setImageResource(R.drawable.orbieon)
+        setHero(R.drawable.orbieon, 0.97f, 1.0f, 3600)
         binding.tvSubtitle.visibility = View.VISIBLE
         binding.progressBar.visibility = View.INVISIBLE
         binding.tvTitle.text = context.getString(R.string.connected_title)
@@ -357,9 +395,8 @@ class ConnectFragment : Fragment(),
 
     private fun doLayoutOff() {
         viewModel.updateSubtitleState()
-        binding.ivStatus.setImageResource(R.drawable.orbiesleeping)
         refreshMenuList(requireContext())
-        stopAnimations()
+        setHero(R.drawable.orbiesleeping, 0.98f, 1.02f, 3200)
         binding.tvSubtitle.visibility = View.VISIBLE
         binding.progressBar.visibility = View.INVISIBLE
         binding.lvConnected.visibility = View.VISIBLE
@@ -377,16 +414,8 @@ class ConnectFragment : Fragment(),
         }
 
 
-        binding.ivStatus.setImageResource(R.drawable.orbie_stuck)
-        val animHover = AnimationUtils.loadAnimation(context, R.anim.hover)
-        animHover.repeatMode = Animation.REVERSE
-        binding.ivStatus.animation = animHover
-        animHover.start()
+        setHero(R.drawable.orbieconnecting, 0.96f, 1.05f, 900)
 
-        val animShadow = AnimationUtils.loadAnimation(context, R.anim.shadow)
-        animShadow.repeatMode = Animation.REVERSE
-        binding.ivShadow.animation = animShadow
-        animShadow.start()
         binding.tvTitle.text = context.getString(R.string.trying_to_connect_title)
         binding.tvSubtitle.setOnClickListener {
             LogBottomSheet.show(parentFragmentManager)
