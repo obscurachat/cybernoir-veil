@@ -40,7 +40,7 @@ configure<ApplicationExtension> {
     }
 
     defaultConfig {
-        applicationId = namespace
+        applicationId = "chat.cybernoir.veil"
         versionCode = orbotBaseVersionCode
         versionName = getVersionName().get()
         minSdk = 24
