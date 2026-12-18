@@ -14,10 +14,11 @@
 
         <ImageView
             android:id="@+id/ivStatus"
-            android:layout_width="148dp"
-            android:layout_height="166dp"
-            android:layout_marginTop="6dp"
-            android:contentDescription="Orbie"
+            android:layout_width="280dp"
+            android:layout_height="280dp"
+            android:layout_marginTop="0dp"
+            android:scaleType="fitCenter"
+            android:contentDescription="Veil"
             android:src="@drawable/orbiesleeping"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -26,6 +27,7 @@
 
         <ImageView
             android:id="@+id/ivShadow"
+            android:visibility="gone"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
