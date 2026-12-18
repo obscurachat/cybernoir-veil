@@ -1,0 +1,81 @@
+name: Cyber Noir Veil release APK
+
+# Builds the fullperm/foss release APK (arm64-v8a, for GrapheneOS on Pixel),
+# signs it with the Cyber Noir keystore and publishes a GitHub Release.
+#
+# Tor itself is the prebuilt info.guardianproject:tor-android Maven artifact
+# and libsslocal.so is committed in-tree, so this is a pure Gradle build plus
+# the hev-socks5-tunnel NDK compile (submodule).
+#
+# Trigger: push a tag like  cv-v0.1.0
+
+on:
+  push:
+    tags:
+      - "cv-v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout (with submodules and tags)
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Set up JDK 24 (with Gradle cache)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "24"
+          cache: gradle
+
+      - name: Confirm native inputs are present
+        run: |
+          test -f app/src/main/jni/hev-socks5-tunnel/Android.mk || { echo "hev-socks5-tunnel submodule missing"; exit 1; }
+          test -f app/src/main/jniLibs/arm64-v8a/libsslocal.so || { echo "libsslocal.so (arm64) missing"; exit 1; }
+
+      - name: Assemble fullperm foss release APK
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon --console=plain :app:assembleFullpermFossRelease
+
+      - name: Locate built arm64 APK
+        id: apk
+        run: |
+          BASE=app/build/outputs/apk
+          APK=$(find "$BASE" -name '*.apk' | grep -i 'fullperm' | grep -i 'foss' | grep -i 'release' | grep -i 'arm64' | head -n1)
+          if [ -z "$APK" ]; then echo "No arm64 release APK found"; find "$BASE" -name '*.apk'; exit 1; fi
+          echo "path=$APK" >> "$GITHUB_OUTPUT"
+          echo "Found APK: $APK"
+
+      - name: Decode signing keystore
+        run: echo "${{ secrets.CN_KEYSTORE_B64 }}" | base64 -d > "$RUNNER_TEMP/cybernoir.jks"
+
+      - name: Zipalign and sign with Cyber Noir key
+        run: |
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n1)
+          OUT="$RUNNER_TEMP/cybernoir-veil-${{ github.ref_name }}-arm64-v8a.apk"
+          "$BT/zipalign" -f -p 4 "${{ steps.apk.outputs.path }}" "$RUNNER_TEMP/aligned.apk"
+          "$BT/apksigner" sign \
+            --ks "$RUNNER_TEMP/cybernoir.jks" \
+            --ks-pass pass:"${{ secrets.CN_KEYSTORE_PASS }}" \
+            --key-pass pass:"${{ secrets.CN_KEY_PASS }}" \
+            --ks-key-alias "${{ secrets.CN_KEY_ALIAS }}" \
+            --out "$OUT" \
+            "$RUNNER_TEMP/aligned.apk"
+          "$BT/apksigner" verify --print-certs "$OUT"
+          echo "OUT=$OUT" >> "$GITHUB_ENV"
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: Cyber Noir Veil ${{ github.ref_name }}
+          files: ${{ env.OUT }}
+          fail_on_unmatched_files: true
