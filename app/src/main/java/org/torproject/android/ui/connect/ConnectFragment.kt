@@ -234,6 +234,18 @@ class ConnectFragment : Fragment(),
         }
     }
 
+    // Connected state uses a real animated WebP loop (video-made); falls back to a still on old devices
+    private fun setAnimatedHero(resId: Int) {
+        stopAnimations()
+        val iv = binding.ivStatus
+        iv.setImageResource(resId)
+        val d = iv.drawable
+        if (android.os.Build.VERSION.SDK_INT >= 28 && d is android.graphics.drawable.AnimatedImageDrawable) {
+            d.repeatCount = android.graphics.drawable.AnimatedImageDrawable.REPEAT_INFINITE
+            d.start()
+        }
+    }
+
     private fun stopAnimations() {
         heroAnim?.cancel()
         heroAnim = null
@@ -387,7 +399,7 @@ class ConnectFragment : Fragment(),
             Prefs.smartConnect = false
             refreshMenuList(context)
         }
-        setHero(R.drawable.orbieon, 0.97f, 1.03f, 3400, 7f, 1.2f)
+        setAnimatedHero(R.drawable.orbieon)
         binding.tvSubtitle.visibility = View.VISIBLE
         binding.progressBar.visibility = View.INVISIBLE
         binding.tvTitle.text = context.getString(R.string.connected_title)
