@@ -1,18 +1,19 @@
 name: Cyber Noir Veil release APK
 
 # Builds the fullperm/foss release APK (arm64-v8a, for GrapheneOS on Pixel),
-# signs it with the Cyber Noir keystore and publishes a GitHub Release.
+# signs it with the dedicated Veil keystore and publishes a GitHub Release.
 #
 # Tor itself is the prebuilt info.guardianproject:tor-android Maven artifact
 # and libsslocal.so is committed in-tree, so this is a pure Gradle build plus
 # the hev-socks5-tunnel NDK compile (submodule).
 #
-# Trigger: push a tag like  cv-v0.1.0
+# Trigger: push a tag like  v0.3.0
+# Secrets (this repo): VEIL_KEYSTORE_B64, VEIL_KEY_PASS (store + key password, alias is 'veil')
 
 on:
   push:
     tags:
-      - "cv-v*"
+      - "v*"
   workflow_dispatch:
 
 permissions:
@@ -55,18 +56,18 @@ jobs:
           echo "Found APK: $APK"
 
       - name: Decode signing keystore
-        run: echo "${{ secrets.CN_KEYSTORE_B64 }}" | base64 -d > "$RUNNER_TEMP/cybernoir.jks"
+        run: echo "${{ secrets.VEIL_KEYSTORE_B64 }}" | base64 -d > "$RUNNER_TEMP/veil.jks"
 
-      - name: Zipalign and sign with Cyber Noir key
+      - name: Zipalign and sign with the Veil key
         run: |
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n1)
           OUT="$RUNNER_TEMP/cybernoir-veil-${{ github.ref_name }}-arm64-v8a.apk"
           "$BT/zipalign" -f -p 4 "${{ steps.apk.outputs.path }}" "$RUNNER_TEMP/aligned.apk"
           "$BT/apksigner" sign \
-            --ks "$RUNNER_TEMP/cybernoir.jks" \
-            --ks-pass pass:"${{ secrets.CN_KEYSTORE_PASS }}" \
-            --key-pass pass:"${{ secrets.CN_KEY_PASS }}" \
-            --ks-key-alias "${{ secrets.CN_KEY_ALIAS }}" \
+            --ks "$RUNNER_TEMP/veil.jks" \
+            --ks-pass pass:"${{ secrets.VEIL_KEY_PASS }}" \
+            --key-pass pass:"${{ secrets.VEIL_KEY_PASS }}" \
+            --ks-key-alias veil \
             --out "$OUT" \
             "$RUNNER_TEMP/aligned.apk"
           "$BT/apksigner" verify --print-certs "$OUT"
