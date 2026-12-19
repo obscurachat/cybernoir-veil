@@ -5,7 +5,6 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
-import org.torproject.android.service.OrbotService
 import org.torproject.android.util.sendIntentToService
 import org.torproject.jni.TorService
 import java.security.MessageDigest
@@ -43,14 +42,18 @@ class RemoteControlActivity : Activity() {
         val pkg = callingActivity?.packageName ?: return false
         if (pkg != CYBER_NOIR_PACKAGE) return false
         return try {
-            val sigs = if (Build.VERSION.SDK_INT >= 28) {
+            val sigs: Array<android.content.pm.Signature>? = if (Build.VERSION.SDK_INT >= 28) {
                 packageManager.getPackageInfo(pkg, PackageManager.GET_SIGNING_CERTIFICATES)
                     .signingInfo?.apkContentsSigners
             } else {
                 packageManager.getPackageInfo(pkg, PackageManager.GET_SIGNATURES).signatures
-            } ?: return false
-            sigs.size == 1 && sha256Hex(sigs[0].toByteArray()) == CYBER_NOIR_CERT_SHA256
-        } catch (_: Exception) {
+            }
+            if (sigs == null || sigs.size != 1) {
+                false
+            } else {
+                sha256Hex(sigs[0].toByteArray()) == CYBER_NOIR_CERT_SHA256
+            }
+        } catch (e: Exception) {
             false
         }
     }
