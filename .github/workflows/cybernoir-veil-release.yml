@@ -45,7 +45,7 @@ jobs:
         run: |
           chmod +x gradlew
           set +e
-          ./gradlew --no-daemon --console=plain :app:assembleFullpermFossRelease > /tmp/build.log 2>&1
+          ./gradlew --no-daemon --console=plain :app:assembleFullpermFossRelease -x :app:updateBuiltinBridges > /tmp/build.log 2>&1
           RC=$?
           if [ $RC -ne 0 ]; then
             grep -E "^e: |error:|What went wrong|Execution failed|AAPT|resource " -A2 /tmp/build.log | head -40 | tr '%' ' ' | while IFS= read -r l; do echo "::error::$l"; done
