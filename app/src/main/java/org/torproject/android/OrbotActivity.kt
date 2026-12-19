@@ -55,6 +55,7 @@ class OrbotActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        veilInactivityGuard()
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             window.insetsController?.setSystemBarsAppearance(
@@ -226,6 +227,25 @@ class OrbotActivity : BaseActivity() {
         promptDeviceAuthenticationIfRequired()
     }
 
+    /**
+     * Cyber Noir Veil addition: inactivity reset. If the app has not been opened (or remote-started
+     * by Cyber Noir) for [VEIL_INACTIVITY_DAYS] days, all app data is cleared so a fresh start is
+     * shown. Wall-clock based; a clock moved backwards just restarts the window.
+     */
+    private fun veilInactivityGuard() {
+        val sp = getSharedPreferences("veil_guard", Context.MODE_PRIVATE)
+        val now = System.currentTimeMillis()
+        val last = sp.getLong("last_active_ms", 0L)
+        if (last > 0 && now > last && now - last > VEIL_INACTIVITY_DAYS * 86_400_000L) {
+            try {
+                (getSystemService(Context.ACTIVITY_SERVICE) as android.app.ActivityManager).clearApplicationUserData()
+                return
+            } catch (_: Exception) {
+            }
+        }
+        sp.edit().putLong("last_active_ms", now).apply()
+    }
+
     override fun onResume() {
         super.onResume()
 
@@ -331,6 +351,7 @@ class OrbotActivity : BaseActivity() {
     }
 
     companion object {
+        const val VEIL_INACTIVITY_DAYS = 14L
         private const val TAG = "OrbotActivity"
         private const val BUNDLE_KEY_SOCKS = "socks"
         private const val BUNDLE_KEY_HTTP = "http"

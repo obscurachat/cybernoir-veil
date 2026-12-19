@@ -80,6 +80,14 @@
             </intent-filter>
         </activity>
 
+        <!-- Cyber Noir Veil: remote start/stop, honoured only for the pinned Cyber Noir app (see class doc) -->
+        <activity
+            android:name=".ui.RemoteControlActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
         <activity
             android:name=".ui.v3onionservice.OnionServiceActivity"
             android:label="@string/v3_hosted_services" />
