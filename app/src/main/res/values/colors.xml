@@ -12,7 +12,7 @@
         <color name="panel_widget_background">#10171B</color>
         <color name="panel_card_image">#8FD6D1</color>
 
-        <color name="bg_gradient_start">#334FE3DA</color>
+        <color name="bg_gradient_start">#FF14262A</color>
         <color name="bg_gradient_center">@color/bg_gradient_start</color>
-        <color name="bg_gradient_end">#3314787D</color>
+        <color name="bg_gradient_end">#FF0A0E10</color>
 </resources>

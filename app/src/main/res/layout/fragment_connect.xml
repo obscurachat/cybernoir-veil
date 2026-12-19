@@ -104,7 +104,10 @@
             android:layout_marginTop="10dp"
             android:layout_marginBottom="4dp"
             android:background="@drawable/btn_shape_round"
-            android:backgroundTint="@color/orbot_btn_enabled_purple"
+            android:backgroundTint="#0F3F44"
+            android:fontFamily="monospace"
+            android:textAllCaps="true"
+            android:textColor="#4FE3DA"
             android:paddingStart="@dimen/button_horizontal_med_margin"
             android:paddingTop="@dimen/button_horizontal_small_margin"
             android:paddingEnd="@dimen/button_horizontal_med_margin"
@@ -132,6 +135,7 @@
 
         <TextView
             android:id="@+id/btnDonate"
+            android:visibility="gone"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
