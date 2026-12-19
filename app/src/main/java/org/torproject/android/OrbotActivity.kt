@@ -236,7 +236,9 @@ class OrbotActivity : BaseActivity() {
         val sp = getSharedPreferences("veil_guard", Context.MODE_PRIVATE)
         val now = System.currentTimeMillis()
         val last = sp.getLong("last_active_ms", 0L)
-        if (last > 0 && now > last && now - last > VEIL_INACTIVITY_DAYS * 86_400_000L) {
+        val days = sp.getInt("inactivity_days", VEIL_INACTIVITY_DAYS.toInt())
+        if (sp.getBoolean("fast_mode", true) && Prefs.smartConnect) Prefs.smartConnect = false
+        if (days > 0 && last > 0 && now > last && now - last > days * 86_400_000L) {
             try {
                 (getSystemService(Context.ACTIVITY_SERVICE) as android.app.ActivityManager).clearApplicationUserData()
                 return

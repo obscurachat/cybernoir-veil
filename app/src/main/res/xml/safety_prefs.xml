@@ -32,5 +32,27 @@
         android:title="@string/setting_unlock_with_biometrics_title"
         app:iconSpaceReserved="false" />
 
+    <CheckBoxPreference
+        android:defaultValue="true"
+        android:key="veil_fast_mode"
+        android:persistent="false"
+        android:summary="@string/veil_fast_mode_summary"
+        android:title="@string/veil_fast_mode_title"
+        app:iconSpaceReserved="false" />
+
+    <ListPreference
+        android:entries="@array/veil_inactivity_entries"
+        android:entryValues="@array/veil_inactivity_values"
+        android:key="veil_inactivity_days"
+        android:persistent="false"
+        android:title="@string/veil_inactivity_title"
+        app:iconSpaceReserved="false"
+        app:useSimpleSummaryProvider="true" />
+
+    <Preference
+        android:key="veil_panic"
+        android:summary="@string/veil_panic_summary"
+        android:title="@string/veil_panic_title"
+        app:iconSpaceReserved="false" />
 
 </PreferenceScreen>

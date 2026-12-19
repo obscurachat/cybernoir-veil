@@ -379,4 +379,11 @@
     <string name="tip_price_format">%1$s %2$s</string>
     <string name="donate_disclaimer">Veil will always be free to use. No donation is required to use this app.</string>
     <string name="pref_category_connectivity">Connectivity</string>
+    <string name="veil_fast_mode_title">Fast mode</string>
+    <string name="veil_fast_mode_summary">Direct connection without Smart Connect (quicker start). Turn off if Tor is blocked on your network.</string>
+    <string name="veil_inactivity_title">Inactivity reset</string>
+    <string name="veil_panic_title">Panic: stop Tor and wipe Veil</string>
+    <string name="veil_panic_summary">Stops Tor, clears all Veil data and closes the app</string>
+    <string name="veil_panic_confirm">Stop Tor and erase all Veil data now?</string>
+    <string name="veil_calls_hint">Calls (Signal, WhatsApp) work better outside Tor: leave them unticked</string>
 </resources>

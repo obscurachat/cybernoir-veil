@@ -104,6 +104,7 @@ class AppManagerFragment : Fragment(), View.OnClickListener {
         alSuggested = OrbotConstants.VPN_SUGGESTED_APPS
 
         with(binding.toolbar) {
+            subtitle = getString(R.string.veil_calls_hint)
             (context as AppCompatActivity).setSupportActionBar(this)
             setNavigationOnClickListener {
                 // do something when click navigation

@@ -23,12 +23,16 @@ class RemoteControlActivity : Activity() {
         super.onCreate(savedInstanceState)
         val allowed = callerIsCyberNoir()
         if (allowed) {
+            val g0 = getSharedPreferences("veil_guard", MODE_PRIVATE)
+            if (g0.getBoolean("fast_mode", true) && org.torproject.android.util.Prefs.smartConnect) org.torproject.android.util.Prefs.smartConnect = false
             when (intent?.action) {
                 ACTION_START -> sendIntentToService(TorService.ACTION_START)
                 ACTION_STOP -> sendIntentToService(TorService.ACTION_STOP)
                 else -> { setResult(RESULT_CANCELED); finish(); return }
             }
-            getSharedPreferences("veil_guard", MODE_PRIVATE).edit()
+            val g = getSharedPreferences("veil_guard", MODE_PRIVATE)
+            if (g.getBoolean("fast_mode", true) && org.torproject.android.util.Prefs.smartConnect) org.torproject.android.util.Prefs.smartConnect = false
+            g.edit()
                 .putLong("last_active_ms", System.currentTimeMillis()).apply()
             setResult(RESULT_OK)
         } else {
