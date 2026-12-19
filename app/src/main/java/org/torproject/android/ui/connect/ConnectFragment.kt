@@ -400,6 +400,7 @@ class ConnectFragment : Fragment(),
             refreshMenuList(context)
         }
         setAnimatedHero(R.drawable.orbieon)
+        binding.ivRoute.animate().alpha(1f).setDuration(400)
         binding.tvSubtitle.visibility = View.VISIBLE
         binding.progressBar.visibility = View.INVISIBLE
         binding.tvTitle.text = context.getString(R.string.connected_title)
@@ -416,6 +417,7 @@ class ConnectFragment : Fragment(),
         viewModel.updateSubtitleState()
         refreshMenuList(requireContext())
         setHero(R.drawable.orbiesleeping, 0.97f, 1.04f, 2800, 9f, 1.8f)
+        binding.ivRoute.animate().alpha(0.3f).setDuration(400)
         binding.tvSubtitle.visibility = View.VISIBLE
         binding.progressBar.visibility = View.INVISIBLE
         binding.lvConnected.visibility = View.VISIBLE
@@ -433,7 +435,8 @@ class ConnectFragment : Fragment(),
         }
 
 
-        setHero(R.drawable.orbieconnecting, 0.94f, 1.08f, 700, 14f, 3.5f)
+        setAnimatedHero(R.drawable.orbieconnecting_anim)
+        binding.ivRoute.animate().alpha(0.6f).setDuration(400)
 
         binding.tvTitle.text = context.getString(R.string.trying_to_connect_title)
         binding.tvSubtitle.setOnClickListener {

@@ -13,6 +13,19 @@
 
 
         <ImageView
+            android:id="@+id/ivBanner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:adjustViewBounds="true"
+            android:contentDescription="Veil command"
+            android:scaleType="fitCenter"
+            android:src="@drawable/cn_veil_banner"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:ignore="HardcodedText" />
+
+        <ImageView
             android:id="@+id/ivStatus"
             android:layout_width="280dp"
             android:layout_height="280dp"
@@ -22,7 +35,7 @@
             android:src="@drawable/orbiesleeping"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/ivBanner"
             tools:ignore="HardcodedText" />
 
         <ImageView
@@ -85,6 +98,23 @@
             app:layout_constraintTop_toBottomOf="@+id/progressBar"
             tools:text="@string/secure_your_connection_subtitle" />
 
+        <ImageView
+            android:id="@+id/ivRoute"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="16dp"
+            android:adjustViewBounds="true"
+            android:alpha="0.3"
+            android:contentDescription="Route: you, guard, relay, exit"
+            android:scaleType="fitCenter"
+            android:src="@drawable/cn_veil_route"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tvSubtitle"
+            tools:ignore="HardcodedText" />
+
         <ListView
             android:id="@+id/lvConnected"
             android:layout_width="match_parent"
@@ -97,7 +127,7 @@
             android:visibility="visible"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tvSubtitle"
+            app:layout_constraintTop_toBottomOf="@+id/ivRoute"
             tools:visibility="visible" />
 
 
