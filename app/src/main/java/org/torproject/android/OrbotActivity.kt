@@ -358,7 +358,7 @@ class OrbotActivity : BaseActivity() {
     }
 
     companion object {
-        const val VEIL_INACTIVITY_DAYS = 14L
+        const val VEIL_INACTIVITY_DAYS = 7L
         private const val TAG = "OrbotActivity"
         private const val BUNDLE_KEY_SOCKS = "socks"
         private const val BUNDLE_KEY_HTTP = "http"

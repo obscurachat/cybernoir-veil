@@ -50,7 +50,7 @@ class SafetyPreferenceFragment : AbstractPreferenceFragment() {
             }
         }
         findPreference<androidx.preference.ListPreference>("veil_inactivity_days")?.apply {
-            value = guard.getInt("inactivity_days", 14).toString()
+            value = guard.getInt("inactivity_days", 7).toString()
             onPreferenceChangeListener = OnPreferenceChangeListener { _, v ->
                 guard.edit().putInt("inactivity_days", (v as String).toInt()).apply(); true
             }

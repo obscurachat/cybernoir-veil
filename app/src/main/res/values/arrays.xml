@@ -15,6 +15,6 @@
         <item>socks5</item>
         <item>ss</item>
     </array>
-    <string-array name="veil_inactivity_entries"><item>Off</item><item>7 days</item><item>14 days (default)</item><item>30 days</item></string-array>
+    <string-array name="veil_inactivity_entries"><item>Off</item><item>7 days (default)</item><item>14 days</item><item>30 days</item></string-array>
     <string-array name="veil_inactivity_values"><item>0</item><item>7</item><item>14</item><item>30</item></string-array>
 </resources>
