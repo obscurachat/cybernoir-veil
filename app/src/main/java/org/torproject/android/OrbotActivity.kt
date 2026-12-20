@@ -236,7 +236,7 @@ class OrbotActivity : BaseActivity() {
         val sp = getSharedPreferences("veil_guard", Context.MODE_PRIVATE)
         val now = System.currentTimeMillis()
         val last = sp.getLong("last_active_ms", 0L)
-        val days = sp.getInt("inactivity_days", VEIL_INACTIVITY_DAYS.toInt())
+        val days = 0 // inactivity reset removed in v0.5.4 (no auto-destruct in Veil)
         if (sp.getBoolean("fast_mode", true) && Prefs.smartConnect) Prefs.smartConnect = false
         if (days > 0 && last > 0 && now > last && now - last > days * 86_400_000L) {
             try {

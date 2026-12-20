@@ -40,15 +40,6 @@
         android:title="@string/veil_fast_mode_title"
         app:iconSpaceReserved="false" />
 
-    <ListPreference
-        android:entries="@array/veil_inactivity_entries"
-        android:entryValues="@array/veil_inactivity_values"
-        android:key="veil_inactivity_days"
-        android:persistent="false"
-        android:title="@string/veil_inactivity_title"
-        app:iconSpaceReserved="false"
-        app:useSimpleSummaryProvider="true" />
-
     <Preference
         android:key="veil_panic"
         android:summary="@string/veil_panic_summary"
