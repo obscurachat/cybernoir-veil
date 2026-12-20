@@ -26,7 +26,11 @@ class RemoteControlActivity : Activity() {
             val g0 = getSharedPreferences("veil_guard", MODE_PRIVATE)
             if (g0.getBoolean("fast_mode", true) && org.torproject.android.util.Prefs.smartConnect) org.torproject.android.util.Prefs.smartConnect = false
             when (intent?.action) {
-                ACTION_START -> sendIntentToService(TorService.ACTION_START)
+                ACTION_START -> startActivity(
+                    Intent(this, org.torproject.android.OrbotActivity::class.java)
+                        .putExtra("veil_auto_connect", true)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
+                )
                 ACTION_STOP -> sendIntentToService(TorService.ACTION_STOP)
                 else -> { setResult(RESULT_CANCELED); finish(); return }
             }

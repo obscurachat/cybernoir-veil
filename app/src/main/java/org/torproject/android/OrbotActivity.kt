@@ -248,6 +248,11 @@ class OrbotActivity : BaseActivity() {
         sp.edit().putLong("last_active_ms", now).apply()
     }
 
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+    }
+
     override fun onResume() {
         super.onResume()
 

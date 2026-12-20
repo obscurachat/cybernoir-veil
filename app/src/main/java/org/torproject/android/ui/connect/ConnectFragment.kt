@@ -90,6 +90,10 @@ class ConnectFragment : Fragment(),
                             binding.switchConnect.isChecked = true
                             lastState = TorService.ACTION_START
                             doLayoutOn()
+                            if (veilAutoReturn) {
+                                veilAutoReturn = false
+                                activity?.moveTaskToBack(true)
+                            }
                         }
 
                         is ConnectUiState.Stopping -> {}
@@ -157,9 +161,21 @@ class ConnectFragment : Fragment(),
     }
 
 
+    // Cyber Noir remote start: set when RemoteControlActivity opens Veil to connect, so Veil
+    // connects through the same path as the Connect switch and then hands back to the previous app.
+    private var veilAutoReturn = false
+
     override fun onResume() {
         super.onResume()
         updatePrivateDnsLabel()
+        val act = activity
+        if (act?.intent?.getBooleanExtra("veil_auto_connect", false) == true) {
+            act.intent.removeExtra("veil_auto_connect")
+            veilAutoReturn = true
+            view?.postDelayed({
+                if (isAdded && _binding != null && !binding.switchConnect.isChecked) binding.switchConnect.isChecked = true
+            }, 600)
+        }
     }
 
     // see https://github.com/guardianproject/orbot-android/pull/1707
