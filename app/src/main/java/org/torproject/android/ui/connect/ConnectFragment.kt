@@ -173,7 +173,7 @@ class ConnectFragment : Fragment(),
             act.intent.removeExtra("veil_auto_connect")
             veilAutoReturn = true
             view?.postDelayed({
-                if (isAdded && _binding != null && !binding.switchConnect.isChecked) binding.switchConnect.isChecked = true
+                if (isAdded && !binding.switchConnect.isChecked) binding.switchConnect.isChecked = true
             }, 600)
         }
     }
